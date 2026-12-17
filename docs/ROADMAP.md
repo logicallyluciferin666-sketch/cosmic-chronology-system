@@ -294,4 +294,4 @@ CCS will remain open to independent examination and revision as scientific knowl
 
 **Cosmic Chronology System**
 
-*One universe. One measurable timeline. Many ways to understand it.*
+*One universe. One measurable timeline. Many ways to understand it.
