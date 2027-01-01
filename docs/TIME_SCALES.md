@@ -250,7 +250,7 @@ The following primary sources informed this draft. CCS should retain dated copie
    https://www.iers.org/iers/en/dataproducts/tools/webservices/webservice-time
 
 8. **ITU, Resolution 655 (Rev. WRC-23).** Relevant to certain legacy time-signal dissemination arrangements; separate from the UTC definition and policy.  
-   https://www.itu.int/
+   https://www.itu.int/en/ITU-R/terrestrial/fmd/Documents/WRC_23_Resolutions/E/RES_655%28REV.WRC-23%29-E.pdf
 
 9. **JCGM, International Vocabulary of Metrology (VIM) and related publications.**  
    https://www.bipm.org/en/committees/jc/jcgm/publications
