@@ -73,13 +73,13 @@ This is a dissemination-system transition, not a postponement of the BIPM UTC po
 
 Terrestrial Time (TT) is a time scale used for geocentric astronomical applications. It is a coordinate time scale, not a civil time zone.
 
-The conventional relationship is:
+The defining origin condition is:
 
-`TT = TAI + 32.184 s`
+`TT - TAI = 32.184 s`
 
-The 32.184-second difference is exact by convention. The defining reference condition is associated with 1977-01-01 00:00:00 TAI at the geocentre. Users must distinguish the conventional definition of TT from the practical realization of TT.
+This difference is exact at the reference epoch 1977-01-01 00:00:00 TAI at the geocentre. It is an epoch condition, not a basis for treating every practical realization of TAI as an error-free TT series obtained by adding a constant to an arbitrary timestamp. The BIPM describes TAI as a realization of TT; the practical realization and its uncertainty must still be considered.
 
-TT(BIPM) is a retrospective realization produced by the BIPM using clock data and published for scientific applications. It is not a different definition of TT and should not be confused with simply adding 32.184 seconds to an arbitrary local clock reading.
+TT(BIPM) is an independent, retrospective realization of TT produced by the BIPM using additional frequency-standard evaluations. It is intended for scientific applications requiring high long-term stability and accuracy. It is not a different definition of TT and should not be confused with simply adding 32.184 seconds to an arbitrary local clock reading.
 
 For CCS:
 
@@ -104,15 +104,15 @@ CCS must use the appropriate IERS product for the calculation being performed an
 
 ### 5.1 DUT1 is not the full UT1−UTC data product
 
-DUT1 is a disseminated, limited-precision form of the difference UT1−UTC used by time-signal services. It is useful for practical time dissemination, but it is not interchangeable with the full-precision Earth-orientation data used in scientific calculations.
+DUT1 denotes the UT1−UTC quantity disseminated for time-signal users. IERS Bulletin D specifies this dissemination at a precision of ±0.1 seconds. It is useful for practical time dissemination, but it is not a substitute for the higher-precision Earth-orientation data used in scientific calculations.
 
-CCS must not treat a rounded DUT1 value as if it were a full IERS Earth-orientation value. The data source and precision must be explicit.
+CCS must not treat a Bulletin D DUT1 value as if it were a full-precision IERS Earth-orientation value. The data product and its stated precision must be explicit.
 
 ## 6. Core relationships
 
 The following relationships are useful, provided the relevant time scales and epochs are explicit:
 
-- For the conventional relationship: TT = TAI + 32.184 s.
+- At the defining reference epoch, TT - TAI = 32.184 s exactly. Practical calculations must identify the time-scale realization and its limitations.
 - For modern UTC intervals, TAI−UTC is obtained from the applicable authoritative UTC history and leap-second data.
 - UT1−UTC is obtained from the applicable IERS Earth-orientation data, not inferred from a fixed offset.
 - For any interval, conversion must use the correct historical or future policy regime.
@@ -198,7 +198,14 @@ Raw source data should be preserved separately from normalized or transformed da
 
 ## 10. Proposed CCS implementation principles
 
-The following are proposed engineering principles, not international standards:
+The following are proposed engineering principles, not international standards.
+
+Proposed implementation order, reflecting the staged strategy recorded in CCS Issue #1:
+
+1. Implement modern UTC behavior from 1972 onward, including the authoritative historical leap-second record.
+2. Expand support to the 1961–1971 UTC frequency adjustments and fractional-second steps after the source records have been transcribed and independently verified.
+3. Handle the continuous UTC policy effective 2027-05-20 only after the relevant operational specifications and authoritative data products are available.
+4. Research appropriate time scales and source data for chronology preceding the introduction of UTC in 1961 as a separate historical layer.
 
 1. **Explicit scale identity:** Every time value must identify its time scale or clearly state that it is unresolved.
 2. **No silent conversion:** Conversion functions must declare source and target scales and fail clearly when required data are unavailable.
@@ -254,6 +261,12 @@ The following primary sources informed this draft. CCS should retain dated copie
 
 9. **JCGM, International Vocabulary of Metrology (VIM) and related publications.**  
    https://www.bipm.org/en/committees/jc/jcgm/publications
+
+10. **BIPM, CCTF Recommendation 3 (2017), on the realization of TAI and its relationship to TT.**  
+    https://www.bipm.org/en/committees/cc/cctf/21-2017/resolution-3
+
+11. **IERS, Bulletin D product metadata, DUT1 dissemination precision.**  
+    https://datacenter.iers.org/productMetadata.php?id=17
 
 ## 13. Document status and limitations
 
