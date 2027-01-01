@@ -65,9 +65,9 @@ Before implementing post-transition UTC conversion, CCS must identify and archiv
 
 ### 3.4 Separate radio time-signal considerations
 
-International arrangements for legacy radio time signals and dissemination systems are related to, but distinct from, the definition and implementation of UTC. ITU decisions concerning the transition of certain radio time signals may include separate interoperability periods.
+International arrangements for legacy radio time signals and dissemination systems are related to, but distinct from, the definition and implementation of UTC. ITU Resolution 655 (Rev. WRC-23) provides for a transition period for disseminating the increased UT1−UTC difference through radiocommunication systems until 2035, but no later than 2040, where existing equipment cannot be replaced earlier.
 
-CCS must not confuse a radio-signal transition deadline with the effective date of the UTC policy change. Any support for a particular signal format must be documented as a separate dissemination interface.
+This is a dissemination-system transition, not a postponement of the BIPM UTC policy effective date of 2027-05-20. CCS must not confuse these separate timelines. Any support for a particular signal format must be documented as a separate dissemination interface.
 
 ## 4. Terrestrial Time (TT)
 
